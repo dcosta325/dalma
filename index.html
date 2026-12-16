@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D'Alma Bijuteria</title>
+<meta name="description" content="Bijuteria em aço inoxidável antialérgico: anéis, brincos, pulseiras e conjuntos. Simples, mas com alma. Encomendas por WhatsApp e envios para toda a Europa.">
+<meta name="theme-color" content="#1f1a17">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="D'Alma Bijuteria">
+<meta property="og:description" content="Simples, mas com alma. Bijuteria em aço inoxidável antialérgico, com envios para toda a Europa.">
+<meta property="og:image" content="https://dcosta325.github.io/dalma/fotos/partilha.jpg">
+<link rel="icon" type="image/png" href="fotos/icone.png">
+<link rel="apple-touch-icon" href="fotos/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: Swarovski-style vitrine. Promo bar, centred wordmark header, full-bleed photo triptych hero,
+   category chips, product grid on a quiet ground, one editorial split, a 3-step order guide, footer. */
+:root {
+  --ground: #f5eee9;      /* blush-cream of the D'Alma logo card */
+  --surface: #fbf7f4;
+  --ink: #1f1a17;
+  --muted: #6f6259;
+  --line: #e2d6cc;
+  --gold: #a9834b;        /* the hamsa's gold line */
+  --gold-ink: #8a6634;
+  --band: #1f1a17;        /* promo bar + footer */
+  --band-fg: #efe4d6;
+  --scrim: rgba(20, 16, 13, .55);
+  --on-photo: #fbf5ee;
+
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --body: "Jost", "Futura", "Avenir Next", "Segoe UI", sans-serif;
+
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 1320px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #171310; --surface: #211b17; --ink: #f1e7dc; --muted: #b3a394; --line: #3a312a;
+    --gold: #c9a467; --gold-ink: #d9b77c; --band: #0e0b09; --band-fg: #e9dccb;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #171310; --surface: #211b17; --ink: #f1e7dc; --muted: #b3a394; --line: #3a312a;
+  --gold: #c9a467; --gold-ink: #d9b77c; --band: #0e0b09; --band-fg: #e9dccb;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--body); font-weight: 400; font-size: 16px; line-height: 1.6; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; line-height: 1.1; }
+.wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-ink); font-weight: 500; }
+
+/* Buttons: square, like the reference */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding-inline: 28px;
+  border: 1px solid var(--ink); background: var(--ink); color: var(--ground); text-decoration: none;
+  font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; transition: background .2s, color .2s; }
+.btn:hover { background: transparent; color: var(--ink); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--ground); }
+.btn.light { background: var(--on-photo); color: #1f1a17; border-color: var(--on-photo); }
+.btn.light:hover { background: transparent; color: var(--on-photo); }
+.btn.light-ghost { background: transparent; color: var(--on-photo); border-color: var(--on-photo); }
+.btn.light-ghost:hover { background: var(--on-photo); color: #1f1a17; }
+
+/* Promo bar */
+.promo { background: var(--band); color: var(--band-fg); text-align: center; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; padding-block: 10px; padding-inline: 16px; }
+
+/* Header */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--ground); border-bottom: 1px solid var(--line); }
+.top .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 72px; gap: 16px; }
+.mark { text-decoration: none; text-align: center; display: grid; justify-items: center; line-height: 1; }
+.mark b { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 3vw, 34px); letter-spacing: .14em; }
+.mark small { font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.tools { display: flex; justify-content: flex-end; gap: 6px; align-items: center; }
+.icon-btn { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; text-decoration: none; }
+.icon-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.4; }
+.count { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding-inline: 4px; border-radius: 9px; background: var(--gold); color: #fff;
+  font-size: 11px; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.count[data-n="0"] { background: var(--line); color: var(--muted); }
+/* No text menu: wordmark centred, icons right; on phones the wordmark moves left so the icons fit */
+.top .mark { grid-column: 2; }
+.top .tools { grid-column: 3; }
+@media (max-width: 600px) {
+  .top .wrap { grid-template-columns: 1fr auto; }
+  .top .mark { grid-column: 1; justify-items: start; text-align: left; }
+  .top .tools { grid-column: 2; gap: 0; }
+}
+@media (max-width: 460px) { .top .mark small { display: none; } }
+
+/* Hero: one full-bleed campaign photo (model on the right), logo + copy on the clean backdrop at left.
+   The photo is light in both themes, so copy over it uses fixed photo colours; on phones the copy moves below. */
+.hero { position: relative; background: #f2e6de; overflow: hidden; height: clamp(520px, 52vw, 820px); }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
+.hero-copy { --h-ink: #2a211c; --h-muted: #5e4e44; --h-gold: #9a7640;
+  position: relative; z-index: 2; height: 100%; width: min(52%, 640px); margin-left: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+  display: grid; align-content: center; justify-items: center; text-align: center; gap: 14px; color: var(--h-ink); }
+.hero-logo { width: clamp(220px, 24vw, 360px); height: auto; }
+.hero-copy h1 { font-size: clamp(22px, 2.4vw, 32px); font-style: italic; color: var(--h-muted); margin-top: 10px; }
+.hero-copy p { margin: 0; font-size: 16px; font-weight: 300; max-width: 40ch; color: var(--h-muted); }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+.hero .btn { background: var(--h-ink); border-color: var(--h-ink); color: #f8f1ea; }
+.hero .btn:hover { background: transparent; color: var(--h-ink); }
+.hero .btn.ghost { background: transparent; color: var(--h-ink); }
+.hero .btn.ghost:hover { background: var(--h-ink); color: #f8f1ea; }
+@media (max-width: 760px) {
+  .hero { height: auto; background: var(--ground); }
+  .hero > img { position: static; aspect-ratio: 4 / 3; height: auto; object-position: 78% 30%; }
+  .hero-copy { --h-ink: var(--ink); --h-muted: var(--muted); --h-gold: var(--gold); width: auto; margin: 0; padding: 36px var(--gutter) 48px; }
+  .hero .btn { color: var(--ground); }
+  .hero .btn.ghost:hover { color: var(--ground); }
+}
+
+/* Sections */
+section.block { padding-block: clamp(56px, 8vw, 104px); }
+.sec-head { display: grid; justify-items: center; text-align: center; gap: 12px; margin-bottom: clamp(28px, 4vw, 48px); }
+.sec-head h2 { font-size: clamp(30px, 3.6vw, 46px); }
+.sec-head p { margin: 0; color: var(--muted); max-width: 52ch; }
+
+/* Category chips */
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 40px; }
+.chip { border: 1px solid var(--line); background: transparent; padding: 10px 20px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.chip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--ground); }
+.chip:hover { border-color: var(--ink); }
+
+/* Product grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.card { display: grid; gap: 14px; align-content: start; }
+.card .ph { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--surface); border: 0; padding: 0; width: 100%; }
+.card .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.card .ph:hover img { transform: scale(1.04); }
+.tag { position: absolute; top: 12px; left: 12px; background: var(--ground); color: var(--ink); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 5px 10px; }
+.card h3 { font-size: 21px; }
+.card .meta { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
+.card .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+.price { font-size: 18px; font-weight: 500; color: var(--gold-ink); font-variant-numeric: tabular-nums; }
+.add { background: none; border: 1px solid var(--ink); min-height: 40px; padding-inline: 14px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.add:hover { background: var(--ink); color: var(--ground); }
+.add[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+  .card { grid-template-rows: auto 1fr auto; align-content: stretch; gap: 10px; }
+  .card h3 { font-size: 18px; }
+  .card .row { display: grid; gap: 8px; }
+  .add { min-height: 44px; }
+  .tag { top: 8px; left: 8px; font-size: 10px; letter-spacing: .06em; padding: 4px 8px; }
+}
+
+/* Editorial split */
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); background: var(--surface); }
+/* The logo is gold + black ink on transparent, so it always sits on the brand's own cream card, in both themes */
+.split .pic { background: #f3ebe4; display: grid; place-items: center; padding: clamp(40px, 6vw, 88px) var(--gutter); }
+.split .pic img { width: min(100%, 420px); height: auto; }
+.split .txt { padding: clamp(32px, 6vw, 88px) var(--gutter); display: grid; align-content: center; gap: 20px; }
+.split h2 { font-size: clamp(30px, 3.6vw, 48px); }
+.split p { margin: 0; max-width: 54ch; color: var(--muted); font-size: 17px; font-weight: 300; }
+.pillars { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; margin: 4px 0 0; list-style: none; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
+.pillars li { display: flex; align-items: center; gap: 22px; }
+.pillars li + li::before { content: "·"; color: var(--gold); margin-left: -12px; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+
+/* How to order */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); counter-reset: s; list-style: none; padding: 0; margin: 0; }
+.steps li { padding: 32px clamp(16px, 2.6vw, 36px) 8px; border-right: 1px solid var(--line); display: grid; gap: 10px; align-content: start; }
+.steps li:last-child { border-right: 0; }
+.steps li::before { counter-increment: s; content: counter(s); font-family: var(--display); font-size: 44px; color: var(--gold); line-height: 1; }
+.steps h3 { font-size: 23px; }
+.steps p { margin: 0; color: var(--muted); }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } .steps li { border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 28px; } }
+
+/* Instagram band */
+.ig { text-align: center; display: grid; justify-items: center; gap: 16px; padding-block: clamp(48px, 7vw, 88px); border-top: 1px solid var(--line); }
+.ig h2 { font-size: clamp(28px, 3.2vw, 40px); }
+.ig .handle { font-family: var(--display); font-style: italic; font-size: 22px; color: var(--gold-ink); }
+
+/* Footer */
+footer { background: var(--band); color: var(--band-fg); padding-block: 48px 32px; font-size: 14px; }
+footer .wrap { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+footer .mark { justify-items: start; text-align: left; }
+footer .mark small { color: var(--band-fg); opacity: .7; }
+footer h4 { margin: 0 0 10px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; color: var(--gold); }
+footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+footer a { text-decoration: none; opacity: .85; }
+footer a:hover { opacity: 1; text-decoration: underline; }
+footer .legal { grid-column: 1 / -1; border-top: 1px solid rgba(239, 228, 214, .15); padding-top: 20px; opacity: .6; font-size: 12px; }
+@media (max-width: 760px) { footer .wrap { grid-template-columns: 1fr 1fr; } footer .wrap > :first-child { grid-column: 1 / -1; } }
+
+/* Overlays: product view + order drawer */
+.veil { position: fixed; inset: 0; background: rgba(15, 12, 10, .5); z-index: 40; }
+.drawer { position: fixed; z-index: 50; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: var(--ground); display: grid; grid-template-rows: auto 1fr auto;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); box-shadow: -20px 0 60px rgba(0,0,0,.15); }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+.drawer-head h2 { font-size: 26px; }
+.drawer-list { overflow-y: auto; padding: 8px 24px; list-style: none; margin: 0; }
+.drawer-list li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.drawer-list img { width: 64px; height: 84px; object-fit: cover; }
+.drawer-list b { font-family: var(--display); font-weight: 400; font-size: 18px; display: block; }
+.drawer-list span { font-size: 13px; color: var(--muted); }
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--line); }
+.qty button { width: 32px; height: 32px; background: none; border: 0; }
+.qty output { min-width: 22px; text-align: center; font-variant-numeric: tabular-nums; font-size: 14px; }
+.empty { color: var(--muted); padding-block: 32px; text-align: center; }
+.drawer-foot { padding: 20px 24px 24px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.drawer-foot p { margin: 0; font-size: 14px; color: var(--muted); }
+.drawer-foot .sum { display: flex; justify-content: space-between; align-items: baseline; font-size: 18px; color: var(--ink); }
+.sum b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.drawer-foot .note { font-size: 13px; }
+.num { color: var(--ink); font-variant-numeric: tabular-nums; user-select: all; white-space: nowrap; }
+#sendBtn[aria-disabled="true"] { opacity: .4; cursor: not-allowed; }
+
+.view { position: fixed; z-index: 50; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(900px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow-y: auto;
+  background: var(--ground); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.view img { width: 100%; height: 100%; max-height: 640px; object-fit: cover; }
+.view .txt { padding: 40px 32px; display: grid; gap: 16px; align-content: center; }
+.view h2 { font-size: 34px; }
+.view p { margin: 0; color: var(--muted); }
+.view .price { font-size: 24px; }
+.spec { margin: 0; display: grid; gap: 8px; font-size: 15px; border-block: 1px solid var(--line); padding-block: 14px; }
+.spec div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+.spec dt { color: var(--muted); }
+.spec dd { margin: 0; }
+.view .close { position: absolute; top: 8px; right: 8px; background: var(--ground); }
+@media (max-width: 700px) { .view { grid-template-columns: 1fr; } .view img { height: 34vh; } .view .txt { padding: 24px 20px 28px; } }
+</style>
+</head>
+<body>
+
+<div class="promo">Envios para toda a Europa · Encomendas por WhatsApp · <span style="white-space:nowrap">968 774 720</span></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#inicio" aria-label="D'Alma, início"><b>D'ALMA</b><small>Bijuteria · Beleza · Autocuidado</small></a>
+    <div class="tools">
+      <a class="icon-btn" href="https://www.instagram.com/dalma.autocuidado/" target="_blank" rel="noopener" aria-label="Instagram da D'Alma">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+      </a>
+      <a class="icon-btn" href="https://wa.me/351968774720" target="_blank" rel="noopener" aria-label="WhatsApp da D'Alma, 968 774 720">
+        <svg viewBox="0 0 24 24"><path d="M4.2 19.8l1.1-4A8.3 8.3 0 1 1 8.6 19z"/><path d="M9 8.2c.3-.6.8-.6 1-.2l.7 1.5c.1.3 0 .6-.2.8l-.4.4c.5 1.1 1.4 2 2.6 2.6l.4-.4c.2-.2.5-.3.8-.2l1.5.7c.4.2.4.7-.2 1.1-.6.5-1.5.7-2.4.3a8.4 8.4 0 0 1-4.1-4.1c-.4-.9-.2-1.8.3-2.5z" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <button class="icon-btn" id="bagBtn" type="button" aria-label="Ver o meu pedido">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="count" id="count" data-n="0">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero" aria-label="Destaque">
+    <img src="fotos/hero-modelo.jpg" srcset="fotos/hero-modelo-1200.jpg 1200w, fotos/hero-modelo.jpg 2400w" sizes="100vw"
+      alt="Modelo de cabelo apanhado com os brincos e o colar do Conjunto Noir">
+    <div class="hero-copy">
+      <img class="hero-logo" src="fotos/logo-dalma-completo.png" width="800" height="1001" alt="D'Alma, bijuteria, beleza e autocuidado">
+      <h1>Pensada da minha alma, para a sua</h1>
+      <p>Simples, mas com alma. Na foto, o Conjunto Noir.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#colecao">Ver coleção</a>
+        <button class="btn ghost" type="button" data-view="conjunto-gota-noite">Ver o conjunto</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="colecao">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">A coleção</span>
+        <h2>Pequenos detalhes, grandes diferenças</h2>
+        <p>Peças em aço inoxidável antialérgico, disponíveis por encomenda. Toca numa peça para a veres em detalhe.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Filtrar por categoria" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="split" id="sobre">
+    <div class="pic">
+      <img src="fotos/logo-dalma-completo.png" width="800" height="1001" alt="Logótipo D'Alma: mão de Hamsa dourada com flor de lótus e lua, e o nome D'Alma">
+    </div>
+    <div class="txt">
+      <span class="eyebrow">Sobre a D'Alma</span>
+      <h2>Simples, mas com alma</h2>
+      <p>Não criámos a D'Alma apenas para vender acessórios. Criámo-la para celebrar aquela parte de nós que, por vezes, esquecemos.</p>
+      <p>A mulher que sonha. Que se reinventa. Que volta a descobrir quem é.</p>
+      <p>A nossa história está a começar, e gostaríamos que fizesses parte dela.</p>
+      <ul class="pillars"><li>Bijuteria</li><li>Beleza</li><li>Autocuidado</li></ul>
+    </div>
+  </section>
+
+  <section class="block" id="encomendar">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Como encomendar</span>
+        <h2>Simples, pelo WhatsApp</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Escolhe as peças</h3><p>Toca em "Adicionar" nas peças que queres. Ficam guardadas no teu pedido, no ícone do saco.</p></li>
+        <li><h3>Envia o pedido</h3><p>No pedido, toca em "Enviar pedido por WhatsApp". A mensagem abre já escrita, com as peças e o total.</p></li>
+        <li><h3>Recebe em casa</h3><p>Combinamos contigo o pagamento e os portes. Enviamos para toda a Europa.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ig wrap">
+    <span class="eyebrow">Segue-nos</span>
+    <h2>Novidades primeiro no Instagram</h2>
+    <span class="handle">@dalma.autocuidado</span>
+    <a class="btn ghost" href="https://www.instagram.com/dalma.autocuidado/" target="_blank" rel="noopener">Abrir Instagram</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="mark" href="#inicio"><b>D'ALMA</b><small>Bijuteria · Beleza · Autocuidado</small></a>
+      <p style="margin:18px 0 0;max-width:36ch;opacity:.8">Pensada da minha alma, para a sua. Envios para toda a Europa.</p>
+    </div>
+    <div>
+      <h4>Loja</h4>
+      <ul><li><a href="#colecao">Coleção</a></li><li><a href="#encomendar">Como encomendar</a></li><li><a href="#sobre">Sobre</a></li></ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul><li><a href="https://www.instagram.com/dalma.autocuidado/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.me/351968774720" target="_blank" rel="noopener">WhatsApp 968 774 720</a></li></ul>
+    </div>
+    <div class="legal">© 2026 D'Alma · dalma.autocuidado</div>
+  </div>
+</footer>
+
+<div class="veil" id="veil" hidden></div>
+
+<div class="view" id="view" role="dialog" aria-modal="true" aria-labelledby="viewTitle" hidden>
+  <img id="viewImg" alt="">
+  <div class="txt">
+    <span class="eyebrow" id="viewCat"></span>
+    <h2 id="viewTitle"></h2>
+    <p id="viewDesc"></p>
+    <dl class="spec"><div><dt>Tamanho</dt><dd id="viewSize"></dd></div><div><dt>Material</dt><dd id="viewMat"></dd></div></dl>
+    <span class="price" id="viewPrice"></span>
+    <button class="btn" id="viewAdd" type="button">Adicionar ao pedido</button>
+    <a class="btn ghost" id="viewAsk" href="https://wa.me/351968774720" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
+  </div>
+  <button class="icon-btn close" id="viewClose" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-head">
+    <h2 id="drawerTitle">O meu pedido</h2>
+    <button class="icon-btn" id="drawerClose" type="button" aria-label="Fechar pedido"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <ul class="drawer-list" id="drawerList"></ul>
+  <div class="drawer-foot" id="drawerFoot">
+    <p class="sum"><span>Total das peças</span><b id="total"></b></p>
+    <p>Os portes são combinados no WhatsApp.</p>
+    <a class="btn wa" id="sendBtn" href="https://wa.me/351968774720" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    <p class="note">Se o WhatsApp não abrir, envia mensagem para o <span class="num">968 774 720</span>.</p>
+  </div>
+</aside>
+
+<script>
+const WA = "https://wa.me/351968774720";
+const waLink = text => `${WA}?text=${encodeURIComponent(text)}`;
+const PRODUCTS = [
+  { id: "anel-turquesa", name: "Anel Moirama", cat: "Anéis", tag: "Novo", price: 7.5, size: "Tamanho 17", img: "fotos/anel-turquesa.jpg",
+    alt: "Anel dourado de linhas abertas com pedra turquesa",
+    desc: "Diz-se que alguns caminhos já estavam destinados a encontrar-se. O turquesa da sua pedra simboliza a intuição, a tranquilidade e a profundidade da alma." },
+  { id: "pulseira-riviera", name: "Pulseira Luar", cat: "Pulseiras", price: 7.5, size: "8 cm (até à 1.ª anilha)", img: "fotos/pulseira-riviera.jpg",
+    alt: "Pulseira prateada de pequenas pedras brilhantes",
+    desc: "Pequenos detalhes, grandes diferenças. Uma peça delicada e luminosa, simples, elegante e fácil de combinar." },
+  { id: "brincos-gota-azul", name: "Brincos Maré", cat: "Brincos", price: 5.5, size: "4 cm", img: "fotos/brincos-gota-azul.jpg",
+    alt: "Brincos pendentes dourados com pedras azuis em gota",
+    desc: "Há uma beleza especial no mar. Azul profundo, dourado e brilho, para trazer um toque de elegância aos teus dias." },
+  { id: "argolas-cristal", name: "Argolas Cristal", cat: "Brincos", price: 5.5, size: "1,5 cm", img: "fotos/argolas-cristal.jpg",
+    alt: "Argolas prateadas com pedra transparente retangular",
+    desc: "Elegância nos detalhes. Um design delicado, com brilho subtil, pensado para acompanhar todos os momentos." },
+  { id: "conjunto-medalha-azul", name: "Conjunto Saudade", cat: "Conjuntos", tag: "Colar + pulseira", price: 15, size: "Colar 30 cm · pulseira 7 cm (até à 1.ª anilha)", img: "fotos/conjunto-medalha-azul.jpg",
+    alt: "Colar e pulseira com medalha azul rodeada de pequenas pedras",
+    desc: "Há coisas que não se explicam, sentem-se. O azul profundo encontra o dourado, numa peça para usar hoje e guardar na memória." },
+  { id: "conjunto-andorinha", name: "Conjunto Andorinha", cat: "Conjuntos", tag: "Colar + pulseira", price: 15, size: "Colar 30 cm · pulseira 7 cm (até à 1.ª anilha)", img: "fotos/conjunto-andorinha.jpg",
+    alt: "Colar e pulseira com andorinha em padrão de azulejo azul e branco",
+    desc: "Um símbolo de liberdade, pertença e regresso às nossas origens, inspirado nos tradicionais azulejos portugueses." },
+  { id: "conjunto-gota-noite", name: "Conjunto Noir", cat: "Conjuntos", tag: "Colar + brincos", price: 12, size: "Colar 30 cm · brincos 1 cm", img: "fotos/conjunto-gota-noite.jpg",
+    alt: "Colar de malha torcida com pedra preta em gota e brincos a condizer",
+    desc: "Um toque de contraste, delicadeza e elegância. Peças pensadas para te acompanhar nos detalhes que fazem toda a diferença." },
+];
+const MATERIAL = "Aço inoxidável antialérgico";
+const eur = v => v.toFixed(2).replace(".", ",") + " €";
+const priceOf = p => p.price ? eur(p.price) : "Preço sob pedido";
+const CATS = ["Tudo", "Anéis", "Brincos", "Colares", "Pulseiras", "Conjuntos"].filter(c => c === "Tudo" || PRODUCTS.some(p => p.cat === c));
+
+const $ = id => document.getElementById(id);
+let filter = "Tudo";
+let order = {};
+try { order = JSON.parse(localStorage.getItem("dalma-pedido") || "{}") || {}; } catch (e) { order = {}; }
+const save = () => { try { localStorage.setItem("dalma-pedido", JSON.stringify(order)); } catch (e) {} };
+const byId = id => PRODUCTS.find(p => p.id === id);
+
+function renderChips() {
+  $("chips").innerHTML = CATS.map(c => `<button class="chip" type="button" aria-pressed="${c === filter}" data-cat="${c}">${c}</button>`).join("");
+}
+function renderGrid() {
+  const list = PRODUCTS.filter(p => filter === "Tudo" || p.cat === filter);
+  $("grid").innerHTML = list.map(p => `
+    <article class="card">
+      <button class="ph" type="button" data-view="${p.id}" aria-label="Ver ${p.name}">
+        <img src="${p.img}" alt="${p.alt || p.name}" loading="lazy">
+        ${p.tag ? `<span class="tag">${p.tag}</span>` : ""}
+      </button>
+      <div>
+        <h3>${p.name}</h3>
+        <p class="meta">${p.size || p.cat}</p>
+      </div>
+      <div class="row">
+        <span class="price">${priceOf(p)}</span>
+        <button class="add" type="button" data-add="${p.id}" aria-pressed="${!!order[p.id]}">${order[p.id] ? "No pedido" : "Adicionar"}</button>
+      </div>
+    </article>`).join("");
+}
+function renderCount() {
+  const n = Object.values(order).reduce((a, b) => a + b, 0);
+  $("count").textContent = n; $("count").dataset.n = n;
+}
+function renderDrawer() {
+  const ids = Object.keys(order).filter(byId);
+  $("drawerList").innerHTML = ids.length ? ids.map(id => { const p = byId(id); return `
+    <li><img src="${p.img}" alt="">
+      <div><b>${p.name}</b><span>${priceOf(p)}</span></div>
+      <div class="qty"><button type="button" data-dec="${id}" aria-label="Menos uma">−</button><output>${order[id]}</output><button type="button" data-inc="${id}" aria-label="Mais uma">+</button></div>
+    </li>`; }).join("") : `<li class="empty" style="display:block">O teu pedido está vazio. Toca em "Adicionar" numa peça da coleção.</li>`;
+  $("total").textContent = eur(total());
+  $("sendBtn").href = waLink(message());
+  $("sendBtn").setAttribute("aria-disabled", !ids.length);
+}
+function renderAll() { renderChips(); renderGrid(); renderCount(); renderDrawer(); }
+
+function add(id) { order[id] = (order[id] || 0) + 1; save(); renderGrid(); renderCount(); renderDrawer(); }
+function total() { return Object.keys(order).filter(byId).reduce((a, id) => a + (byId(id).price || 0) * order[id], 0); }
+function message() {
+  const lines = Object.keys(order).filter(byId).map(id => `• ${order[id]}x ${byId(id).name} (${priceOf(byId(id))})`);
+  return `Olá D'Alma! Gostava de encomendar:\n${lines.join("\n")}\n\nTotal das peças: ${eur(total())}\n\nPodem confirmar a disponibilidade e os portes?`;
+}
+
+let lastFocus = null;
+function openLayer(el) { lastFocus = document.activeElement; $("veil").hidden = false; el.hidden = false; el.scrollTop = 0; el.querySelector("button").focus({ preventScroll: true }); }
+function closeLayers() { $("veil").hidden = true; $("view").hidden = true; $("drawer").hidden = true; if (lastFocus) lastFocus.focus(); }
+
+function openView(id) {
+  const p = byId(id);
+  $("viewImg").src = p.img; $("viewImg").alt = p.alt || p.name;
+  $("viewCat").textContent = p.cat; $("viewTitle").textContent = p.name; $("viewDesc").textContent = p.desc;
+  $("viewPrice").textContent = priceOf(p); $("viewSize").textContent = p.size || "A confirmar"; $("viewMat").textContent = p.material || MATERIAL;
+  $("viewAdd").dataset.id = id;
+  $("viewAsk").href = waLink(`Olá D'Alma! Tenho interesse nesta peça: ${p.name} (${priceOf(p)}). Está disponível?`);
+  openLayer($("view"));
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, a"); if (!t) return;
+  if (t.dataset.cat) { filter = t.dataset.cat; renderChips(); renderGrid(); }
+  else if (t.dataset.view) openView(t.dataset.view);
+  else if (t.dataset.add) add(t.dataset.add);
+  else if (t.dataset.inc) { order[t.dataset.inc]++; save(); renderAll(); }
+  else if (t.dataset.dec) { if (--order[t.dataset.dec] <= 0) delete order[t.dataset.dec]; save(); renderAll(); }
+  else if (t.id === "viewAdd") { add(t.dataset.id); closeLayers(); openLayer($("drawer")); }
+  else if (t.id === "bagBtn") openLayer($("drawer"));
+  else if (t.id === "viewClose" || t.id === "drawerClose") closeLayers();
+  else if (t.id === "sendBtn" && t.getAttribute("aria-disabled") === "true") e.preventDefault();
+});
+$("veil").addEventListener("click", closeLayers);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLayers(); });
+
+renderAll();
+</script>
+</body>
+</html>
